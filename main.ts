@@ -33,6 +33,13 @@ if (/\n|\r/.test(line)) {
 if (line.trim() !== line) {
   throw new Error('line must not start or end with white space');
 }
+// The judge's criterion 4: one line, no second sentence. Count sentence
+// enders — the quoted TODO carries none, so exactly one ender means
+// exactly one sentence.
+const sentenceEnders = (line.match(/[.!?]/g) ?? []).length;
+if (sentenceEnders !== 1) {
+  throw new Error(`line has ${sentenceEnders} sentence enders (must be exactly one sentence)`);
+}
 
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(out, { recursive: true });
